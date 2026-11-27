@@ -1,0 +1,34 @@
+# === Ядро CV (вариант A: transformers + RT-DETR + ViTPose+) ===
+# torch/torchvision — ставить ОТДЕЛЬНО из CUDA-индекса (PyPI даёт CPU-сборку):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu130
+torch>=2.9
+torchvision
+transformers>=5.20
+huggingface_hub>=0.34
+
+# === OpenCV + математика ===
+opencv-python>=4.10
+numpy>=1.26
+scipy>=1.11        # ViTPose: affine-warp кропов (scipy.ndimage)
+pillow>=10.0
+
+# === GUI ===
+PySide6>=6.8
+
+# === Связь с Arduino ===
+pyserial>=3.5
+
+# === Тесты ===
+pytest>=8.0
+# === Only Windows: DirectShow enumeration (index -> name + PnP DevicePath) ===
+# Именно эта категория устройств задаёт индексы cv2.VideoCapture(..., CAP_DSHOW),
+# поэтому имя/путь камеры привязаны к индексу позиционно. Без comtypes есть
+# запасной вариант через `ffmpeg -f dshow -list_devices`, без него — «Камера N».
+comtypes>=1.4.4; platform_system == "Windows"
+
+# === Only Windows: camera names for the selection panel (WinRT enumeration) ===
+# On other OS the platform_system marker is invalid - packages are not installed,
+# the app shows "Camera N" without names.
+winrt-windows.devices.Enumeration; platform_system == "Windows"
+winrt-windows.foundation; platform_system == "Windows"
+winrt-windows.foundation.collections; platform_system == "Windows"
